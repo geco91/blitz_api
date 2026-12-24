@@ -151,6 +151,9 @@ class RaspiBlitzApps(AppsBase):
             if not s.installed:
                 return Ok(s)
 
+            if app_id == AppId.THUNDERHUB and data.get("serviceRunning") == "0":
+                s.status = AppOnlineStatus.OFFLINE
+
             s.configured = False
             if "configured" in keys and data["configured"] == "1":
                 s.configured = True
